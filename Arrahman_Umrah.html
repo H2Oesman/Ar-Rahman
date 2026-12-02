@@ -1205,6 +1205,28 @@ footer, footer p, footer a, footer span:not(.ar-word) { font-size: 11px !importa
 <style>
 .sched-fee { font-size: 0.85em; opacity: 0.8; }
 .tk-head { margin: 12px 0 4px; }
+/* Return flights: countdown, ETD/ETA, weather */
+.rt-row { display:grid; gap:8px; grid-template-columns:repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); margin:6px 0; }
+.rt-box, .wx-box { background:var(--container-bg); border:1px solid var(--verse-border); border-radius:10px; padding:6px 10px; min-width:0; }
+.rt-top { display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 8px; }
+.rt-note { font-size:0.8em; opacity:0.75; }
+.rt-value { font-weight:bold; color:var(--link-color); font-size:1.15em; font-variant-numeric:tabular-nums; margin:2px 0; }
+.rt-box.rt-air .rt-value { color:#e67e22; }
+.rt-box.rt-done .rt-value { color:#2e7d32; font-size:1em; }
+.rt-times { font-size:0.85em; line-height:1.35; }
+.rt-live { font-size:0.8em; }
+.rt-wx { display:grid; gap:8px; grid-template-columns:repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); }
+.wx-box { font-size:0.88em; line-height:1.35; }
+.wx-box .wx-city { font-weight:bold; color:var(--section-title-color); }
+.wx-box .wx-now { font-size:1.2em; font-weight:bold; }
+.rt-pick { grid-column:1/-1; display:grid; gap:4px; }
+.rt-pick-label { font-weight:bold; color:var(--section-title-color); font-size:0.9em; }
+.rt-city { width:100%; max-width:100%; font:inherit; font-size:0.95em; padding:7px 10px; border-radius:10px; border:1px solid var(--verse-border); border-left:4px solid var(--link-color); background:var(--container-bg); color:inherit; }
+.rt-lay { grid-column:1/-1; font-size:0.85em; font-weight:bold; }
+.rt-lay:empty { display:none; }
+.rt-wx-src { font-size:0.75em; opacity:0.65; }
+@media print { .rt-live, .rt-wx, .rt-wx-src { display:none; } }
+
 .tk-flights .sched-row { margin: 6px 0; display: grid !important; grid-template-columns: 72px minmax(0,1fr) !important; gap: 8px; }
 .tk-flights .itin-time { width: auto !important; min-width: 0 !important; }
 .site-list li { margin: 8px 0; }
@@ -1866,7 +1888,7 @@ footer, footer p, footer a, footer span:not(.ar-word) { font-size: 11px !importa
                     <p><strong><span data-d="departure+9" data-f="full" data-l="en">Wednesday, 2 December 2026</span></strong></p>
                     <ol class="step-list"><li>Please have your luggage in front of your door <strong>by 11:00 PM at the latest</strong>.</li><li><strong>If you have a 6:35 AM flight, DO NOT</strong> place your luggage outside.</li><li><strong>Zamzam:</strong> there is a kiosk at the airport where you can buy it. It is added as a free extra piece of checked luggage. You will need your <strong>passport and cash (about 12–15 SAR)</strong>.</li><li><strong>BE AT THE LOBBY AT 1:00 AM</strong> to leave for the airport.</li></ol>
                     <p class="tk-head"><strong>Turkish Airlines flights, Thursday 3 December</strong></p>
-                    <div class="tk-flights"><div class="sched-row"><span class="itin-time">6:35 AM</span><span><strong>✈️ Turkish Airlines TK 97, Jeddah (JED) → Istanbul (IST)</strong><br><span class="sched-fee">Early flight, for some travellers only. Departs Jeddah Terminal 1. Arrives Istanbul Airport 10:45 AM.</span></span></div><div class="sched-row"><span class="itin-time">8:15 AM</span><span><strong>✈️ Turkish Airlines TK 115, Jeddah (JED) → Istanbul (IST)</strong><br><span class="sched-fee">The group flight. Departs Jeddah Terminal 1. Arrives Istanbul Airport 12:25 PM.</span></span></div><div class="sched-row"><span class="itin-time">3:20 PM</span><span><strong>✈️ Turkish Airlines TK 203, Istanbul (IST) → Seattle (SEA)</strong><br><span class="sched-fee">Seattle group. Departs Istanbul Airport (one terminal; follow the signs for international transfer). Arrives Seattle 5:05 PM the same day at the International Arrivals Facility (IAF). Other cities: see the Flight Itinerary.</span></span></div></div>
+                    <div class="rt-row"><div class="rt-box" data-dep="returnFlight|06:35|3" data-arr="returnFlight|10:45|3"><div class="rt-top"><span class="cd-label">✈️ TK 97 · JED → IST</span><span class="rt-note">Early flight, some travellers only</span></div><div class="rt-value"></div><div class="rt-times"><div><strong>ETD</strong> 6:35 AM · Jeddah Terminal 1</div><div><strong>ETA</strong> 10:45 AM · Istanbul Airport</div></div><a class="rt-live" href="https://www.flightaware.com/live/flight/THY97" target="_blank" rel="noopener">Live status ↗</a></div><div class="rt-box" data-dep="returnFlight|08:15|3" data-arr="returnFlight|12:25|3"><div class="rt-top"><span class="cd-label">✈️ TK 115 · JED → IST</span><span class="rt-note">Group flight</span></div><div class="rt-value"></div><div class="rt-times"><div><strong>ETD</strong> 8:15 AM · Jeddah Terminal 1</div><div><strong>ETA</strong> 12:25 PM · Istanbul Airport</div></div><a class="rt-live" href="https://www.flightaware.com/live/flight/THY115" target="_blank" rel="noopener">Live status ↗</a></div><div class="rt-pick"><label class="rt-pick-label" for="rtCityen">✈ Choose your city for the flight from Istanbul</label><select id="rtCityen" class="rt-city"><option value="0" selected>Seattle (SEA) · Group booking</option><option value="1">Atlanta (ATL)</option><option value="2">Boston (BOS)</option><option value="3">Chicago (ORD)</option><option value="4">Dallas/Fort Worth (DFW)</option><option value="5">Denver (DEN)</option><option value="6">Detroit (DTW)</option><option value="7">Houston (IAH)</option><option value="17">Jakarta (CGK)</option><option value="8">Los Angeles (LAX)</option><option value="9">Miami (MIA)</option><option value="10">Montreal (YUL)</option><option value="11">New York (JFK)</option><option value="12">Newark (EWR)</option><option value="13">San Francisco (SFO)</option><option value="14">Toronto (YYZ)</option><option value="15">Vancouver (YVR)</option><option value="16">Washington, D.C. (IAD)</option></select></div><div class="rt-lay"></div><div class="rt-box rt-dyn" data-dep="returnFlight|15:20|3" data-arr="returnFlight|17:05|-8"><div class="rt-top"><span class="cd-label"></span><span class="rt-note"></span></div><div class="rt-value"></div><div class="rt-times"><div class="rt-etd"></div><div class="rt-eta"></div></div><a class="rt-live" href="#" target="_blank" rel="noopener"></a></div></div><p class="sched-fee">ETD = estimated time of departure, ETA = estimated time of arrival, both in local time. Tap “Live status” for delays and gates.</p><p class="tk-head"><strong>🌤️ Weather</strong></p><div class="rt-wx" data-lang="en"><div class="wx-box" data-wx="JED"></div><div class="wx-box" data-wx="IST"></div><div class="wx-box" data-wx="DEST"></div></div><p class="sched-fee rt-wx-src">Weather from Open-Meteo: now, and the forecast for the day you are there. The destination follows the city you choose above.</p>
                     <p class="sched-fee">Always follow the times on your own e-ticket.</p>
                 </div>
             </div>
@@ -2445,7 +2467,7 @@ footer, footer p, footer a, footer span:not(.ar-word) { font-size: 11px !importa
                     <p><strong><span data-d="departure+9" data-f="full" data-l="id">Rabu, 2 Desember 2026</span></strong></p>
                     <ol class="step-list"><li>Letakkan koper di depan pintu kamar Anda <strong>paling lambat pukul 23.00</strong>.</li><li><strong>Jika Anda naik penerbangan pukul 06.35, JANGAN</strong> letakkan koper di luar.</li><li><strong>Air Zamzam:</strong> ada kios di bandara tempat Anda dapat membelinya. Zamzam ditambahkan sebagai bagasi tambahan gratis. Anda memerlukan <strong>paspor dan uang tunai (sekitar 12–15 SAR)</strong>.</li><li><strong>BERADA DI LOBI PUKUL 01.00</strong> untuk berangkat ke bandara.</li></ol>
                     <p class="tk-head"><strong>Penerbangan Turkish Airlines, Kamis 3 Desember</strong></p>
-                    <div class="tk-flights"><div class="sched-row"><span class="itin-time">06.35</span><span><strong>✈️ Turkish Airlines TK 97, Jeddah (JED) → Istanbul (IST)</strong><br><span class="sched-fee">Penerbangan pagi, hanya untuk sebagian jemaah. Berangkat dari Terminal 1 Jeddah. Tiba di Bandara Istanbul pukul 10.45.</span></span></div><div class="sched-row"><span class="itin-time">08.15</span><span><strong>✈️ Turkish Airlines TK 115, Jeddah (JED) → Istanbul (IST)</strong><br><span class="sched-fee">Penerbangan rombongan. Berangkat dari Terminal 1 Jeddah. Tiba di Bandara Istanbul pukul 12.25.</span></span></div><div class="sched-row"><span class="itin-time">15.20</span><span><strong>✈️ Turkish Airlines TK 203, Istanbul (IST) → Seattle (SEA)</strong><br><span class="sched-fee">Rombongan Seattle. Berangkat dari Bandara Istanbul (hanya satu terminal; ikuti petunjuk <em>International Transfer</em>). Tiba di Seattle pukul 17.05 di hari yang sama, di International Arrivals Facility (IAF). Kota lain: lihat Jadwal Penerbangan.</span></span></div></div>
+                    <div class="rt-row"><div class="rt-box" data-dep="returnFlight|06:35|3" data-arr="returnFlight|10:45|3"><div class="rt-top"><span class="cd-label">✈️ TK 97 · JED → IST</span><span class="rt-note">Penerbangan pagi, sebagian jemaah</span></div><div class="rt-value"></div><div class="rt-times"><div><strong>ETD</strong> 06.35 · Terminal 1 Jeddah</div><div><strong>ETA</strong> 10.45 · Bandara Istanbul</div></div><a class="rt-live" href="https://www.flightaware.com/live/flight/THY97" target="_blank" rel="noopener">Status langsung ↗</a></div><div class="rt-box" data-dep="returnFlight|08:15|3" data-arr="returnFlight|12:25|3"><div class="rt-top"><span class="cd-label">✈️ TK 115 · JED → IST</span><span class="rt-note">Penerbangan rombongan</span></div><div class="rt-value"></div><div class="rt-times"><div><strong>ETD</strong> 08.15 · Terminal 1 Jeddah</div><div><strong>ETA</strong> 12.25 · Bandara Istanbul</div></div><a class="rt-live" href="https://www.flightaware.com/live/flight/THY115" target="_blank" rel="noopener">Status langsung ↗</a></div><div class="rt-pick"><label class="rt-pick-label" for="rtCityid">✈ Pilih kota Anda untuk penerbangan dari Istanbul</label><select id="rtCityid" class="rt-city"><option value="0" selected>Seattle (SEA) · Pesanan rombongan</option><option value="1">Atlanta (ATL)</option><option value="2">Boston (BOS)</option><option value="3">Chicago (ORD)</option><option value="4">Dallas/Fort Worth (DFW)</option><option value="5">Denver (DEN)</option><option value="6">Detroit (DTW)</option><option value="7">Houston (IAH)</option><option value="17">Jakarta (CGK)</option><option value="8">Los Angeles (LAX)</option><option value="9">Miami (MIA)</option><option value="10">Montreal (YUL)</option><option value="11">New York (JFK)</option><option value="12">Newark (EWR)</option><option value="13">San Francisco (SFO)</option><option value="14">Toronto (YYZ)</option><option value="15">Vancouver (YVR)</option><option value="16">Washington, D.C. (IAD)</option></select></div><div class="rt-lay"></div><div class="rt-box rt-dyn" data-dep="returnFlight|15:20|3" data-arr="returnFlight|17:05|-8"><div class="rt-top"><span class="cd-label"></span><span class="rt-note"></span></div><div class="rt-value"></div><div class="rt-times"><div class="rt-etd"></div><div class="rt-eta"></div></div><a class="rt-live" href="#" target="_blank" rel="noopener"></a></div></div><p class="sched-fee">ETD = perkiraan waktu berangkat, ETA = perkiraan waktu tiba, keduanya waktu setempat. Ketuk “Status langsung” untuk keterlambatan dan gerbang.</p><p class="tk-head"><strong>🌤️ Cuaca</strong></p><div class="rt-wx" data-lang="id"><div class="wx-box" data-wx="JED"></div><div class="wx-box" data-wx="IST"></div><div class="wx-box" data-wx="DEST"></div></div><p class="sched-fee rt-wx-src">Cuaca dari Open-Meteo: saat ini, dan prakiraan untuk hari Anda berada di sana. Kota tujuan mengikuti kota yang Anda pilih di atas.</p>
                     <p class="sched-fee">Selalu ikuti jam yang tertera di e-tiket Anda.</p>
                 </div>
             </div>
@@ -3174,5 +3196,130 @@ footer, footer p, footer a, footer span:not(.ar-word) { font-size: 11px !importa
   });
 })();
 </script>
+
+    <script>
+    /* ---------- Return flights: live countdown (to the minute), ETD/ETA state, weather ---------- */
+    (function () {
+        const AIR = { JED:['Jeddah',21.6796,39.1565], IST:['Istanbul',41.2753,28.7519] };
+        const CITY = { 'Seattle':[47.4502,-122.3088], 'Atlanta':[33.6407,-84.4277], 'Boston':[42.3656,-71.0096], 'Chicago':[41.9742,-87.9073],
+            'Dallas/Fort Worth':[32.8998,-97.0403], 'Denver':[39.8561,-104.6737], 'Detroit':[42.2162,-83.3554], 'Houston':[29.9902,-95.3368],
+            'Jakarta':[-6.1256,106.6559], 'Los Angeles':[33.9416,-118.4085], 'Miami':[25.7959,-80.2870], 'Montreal':[45.4706,-73.7408],
+            'New York':[40.6413,-73.7781], 'Newark':[40.6895,-74.1745], 'San Francisco':[37.6213,-122.3790], 'Toronto':[43.6777,-79.6248],
+            'Vancouver':[49.1967,-123.1815], 'Washington, D.C.':[38.9531,-77.4565] };
+        const langOf = el => el.closest('#indonesian-content') ? 'id' : 'en';
+        const at = spec => { const [k, t, tz] = spec.split('|'); const d = window.tripMoment && window.tripMoment(k, t, tz); return d ? d.getTime() : NaN; };
+        function dur(ms, en) {
+            const m = Math.max(0, Math.round(ms / 60000)), d = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60), mi = m % 60;
+            if (en) return (d ? d + ' d ' : '') + (d || h ? h + ' h ' : '') + mi + ' min';
+            return (d ? d + ' hari ' : '') + (d || h ? h + ' jam ' : '') + mi + ' menit';
+        }
+        function tick() {
+            const now = Date.now();
+            document.querySelectorAll('.rt-box').forEach(b => {
+                const en = langOf(b) === 'en', dep = at(b.dataset.dep), arr = at(b.dataset.arr), out = b.querySelector('.rt-value');
+                b.classList.remove('rt-air', 'rt-done');
+                if (isNaN(dep)) { out.textContent = ''; return; }
+                if (now < dep) out.textContent = (en ? 'Departs in ' : 'Berangkat dalam ') + dur(dep - now, en);
+                else if (now < arr) { b.classList.add('rt-air'); out.textContent = (en ? 'In the air · lands in ' : 'Di udara · mendarat dalam ') + dur(arr - now, en); }
+                else { b.classList.add('rt-done'); out.textContent = en ? 'Landed — alhamdulillah' : 'Sudah mendarat — alhamdulillah'; }
+            });
+        }
+        window.retTick = tick; tick(); setInterval(tick, 30000);
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
+
+        /* Weather (Open-Meteo, no key). Now + forecast for the return day. */
+        const WMO = c => c === 0 ? ['☀️','Clear','Cerah'] : c <= 2 ? ['🌤️','Partly cloudy','Cerah berawan'] : c === 3 ? ['☁️','Cloudy','Berawan']
+            : c <= 48 ? ['🌫️','Fog','Berkabut'] : c <= 57 ? ['🌦️','Drizzle','Gerimis'] : c <= 67 ? ['🌧️','Rain','Hujan'] : c <= 77 ? ['❄️','Snow','Salju']
+            : c <= 82 ? ['🌦️','Showers','Hujan lokal'] : c <= 86 ? ['🌨️','Snow showers','Hujan salju'] : ['⛈️','Thunderstorm','Badai petir'];
+        const F = c => Math.round(c * 9 / 5 + 32);
+        const cache = {};
+        function dayISO(k) { const d = window.tripDay && window.tripDay(k || 'returnFlight'); return d ? new Date(d.getTime()).toISOString().slice(0, 10) : '2026-12-03'; }
+        function get(lat, lon, dk) {
+            const day = dayISO(dk), key = lat + ',' + lon + ',' + day;
+            if (!cache[key]) {
+                cache[key] = fetch('https://api.open-meteo.com/v1/forecast?latitude=' + lat + '&longitude=' + lon +
+                    '&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&start_date=' + day + '&end_date=' + day)
+                    .then(r => r.ok ? r.json() : Promise.reject()).catch(() => { delete cache[key]; return null; });
+            }
+            return cache[key];
+        }
+        function destCity() {
+            if (window.retCityName && CITY[window.retCityName()]) return window.retCityName();
+            const s = document.querySelector('#english-content .city-select');
+            const o = s && s.selectedOptions[0];
+            return (o && o.dataset.city && CITY[o.dataset.city]) ? o.dataset.city : 'Seattle';
+        }
+        function paint(box, name, data, dk) {
+            const en = langOf(box) === 'en', L = en ? 1 : 2;
+            if (!data || !data.current) { box.innerHTML = '<div class="wx-city">' + name + '</div><div>' + (en ? 'Weather unavailable' : 'Cuaca tidak tersedia') + '</div>'; return; }
+            const c = data.current, w = WMO(c.weather_code);
+            let html = '<div class="wx-city">' + name + '</div><div class="wx-now">' + w[0] + ' ' + Math.round(c.temperature_2m) + '°C <small>(' + F(c.temperature_2m) + '°F)</small></div><div>' + (en ? 'Now: ' : 'Saat ini: ') + w[L] + '</div>';
+            const d = data.daily;
+            if (d && d.time && d.time.length) {
+                const dw = WMO(d.weather_code[0]);
+                html += '<div>' + (window.formatTripDate ? window.formatTripDate(dk || 'returnFlight', 'short', en ? 'en' : 'id') : '') + ': ' + dw[0] + ' ' + Math.round(d.temperature_2m_min[0]) + '–' + Math.round(d.temperature_2m_max[0]) + '°C (' + F(d.temperature_2m_min[0]) + '–' + F(d.temperature_2m_max[0]) + '°F)</div>';
+            }
+            box.innerHTML = html;
+        }
+        function weather() {
+            const dest = destCity();
+            document.querySelectorAll('.wx-box').forEach(box => {
+                const k = box.dataset.wx;
+                const name = k === 'DEST' ? dest + (langOf(box) === 'en' ? ' (home)' : ' (tujuan)') : AIR[k][0];
+                const [lat, lon] = k === 'DEST' ? CITY[dest] : AIR[k].slice(1);
+                box.dataset.req = name;
+                if (!box.innerHTML || k === 'DEST') box.innerHTML = '<div class="wx-city">' + name + '</div><div>…</div>';
+                const dk = k === 'DEST' && window.retArrKey ? window.retArrKey() : 'returnFlight';
+                get(lat, lon, dk).then(d => { if (box.dataset.req === name) paint(box, name, d, dk); });
+            });
+        }
+        window.retWeather = weather; weather();
+        setInterval(() => { Object.keys(cache).forEach(k => delete cache[k]); weather(); }, 30 * 60000);
+    })();
+    </script>
+
+    <script>
+    /* ---------- Return flight from Istanbul: choose your city ---------- */
+    (function () {
+        const RET = [{"v": 0, "city": "Seattle", "code": "TK 203", "depD": "returnFlight", "dep": "15:20", "arrD": "returnFlight", "arr": "17:05", "tz": -8, "airport": "Seattle–Tacoma International Airport (SEA)"}, {"v": 1, "city": "Atlanta", "code": "TK 31", "depD": "returnFlight", "dep": "15:25", "arrD": "returnFlight", "arr": "19:45", "tz": -5, "airport": "Hartsfield–Jackson Atlanta International Airport (ATL)"}, {"v": 2, "city": "Boston", "code": "TK 81", "depD": "returnFlight", "dep": "15:40", "arrD": "returnFlight", "arr": "18:05", "tz": -5, "airport": "Boston Logan International Airport (BOS)"}, {"v": 3, "city": "Chicago", "code": "TK 5", "depD": "returnFlight", "dep": "15:35", "arrD": "returnFlight", "arr": "18:20", "tz": -6, "airport": "Chicago O’Hare International Airport (ORD)"}, {"v": 4, "city": "Dallas/Fort Worth", "code": "TK 191", "depD": "returnFlight", "dep": "14:25", "arrD": "returnFlight", "arr": "18:25", "tz": -6, "airport": "Dallas Fort Worth International Airport (DFW)"}, {"v": 5, "city": "Denver", "code": "TK 201", "depD": "returnFlight+1", "dep": "14:55", "arrD": "returnFlight+1", "arr": "17:25", "tz": -7, "airport": "Denver International Airport (DEN)"}, {"v": 6, "city": "Detroit", "code": "TK 205", "depD": "returnFlight", "dep": "14:50", "arrD": "returnFlight", "arr": "18:00", "tz": -5, "airport": "Detroit Metropolitan Wayne County Airport (DTW)"}, {"v": 7, "city": "Houston", "code": "TK 33", "depD": "returnFlight", "dep": "14:50", "arrD": "returnFlight", "arr": "19:05", "tz": -6, "airport": "George Bush Intercontinental Airport, Houston (IAH)"}, {"v": 17, "city": "Jakarta", "code": "TK 56", "depD": "returnFlight+1", "dep": "02:20", "arrD": "returnFlight+1", "arr": "18:00", "tz": 7, "airport": "Soekarno–Hatta International Airport, Jakarta (CGK)"}, {"v": 8, "city": "Los Angeles", "code": "TK 9", "depD": "returnFlight", "dep": "13:50", "arrD": "returnFlight", "arr": "16:35", "tz": -8, "airport": "Los Angeles International Airport (LAX)"}, {"v": 9, "city": "Miami", "code": "TK 77", "depD": "returnFlight", "dep": "15:40", "arrD": "returnFlight", "arr": "20:35", "tz": -5, "airport": "Miami International Airport (MIA)"}, {"v": 10, "city": "Montreal", "code": "TK 35", "depD": "returnFlight", "dep": "15:45", "arrD": "returnFlight", "arr": "18:00", "tz": -5, "airport": "Montréal–Trudeau International Airport (YUL)"}, {"v": 11, "city": "New York", "code": "TK 1", "depD": "returnFlight", "dep": "15:20", "arrD": "returnFlight", "arr": "18:20", "tz": -5, "airport": "John F. Kennedy International Airport, New York (JFK)"}, {"v": 12, "city": "Newark", "code": "TK 29", "depD": "returnFlight", "dep": "19:30", "arrD": "returnFlight", "arr": "22:30", "tz": -5, "airport": "Newark Liberty International Airport (EWR)"}, {"v": 13, "city": "San Francisco", "code": "TK 79", "depD": "returnFlight", "dep": "13:50", "arrD": "returnFlight", "arr": "16:30", "tz": -8, "airport": "San Francisco International Airport (SFO)"}, {"v": 14, "city": "Toronto", "code": "TK 17", "depD": "returnFlight", "dep": "15:25", "arrD": "returnFlight", "arr": "18:20", "tz": -5, "airport": "Toronto Pearson International Airport (YYZ)"}, {"v": 15, "city": "Vancouver", "code": "TK 75", "depD": "returnFlight+1", "dep": "15:25", "arrD": "returnFlight+1", "arr": "17:55", "tz": -8, "airport": "Vancouver International Airport (YVR)"}, {"v": 16, "city": "Washington, D.C.", "code": "TK 7", "depD": "returnFlight", "dep": "16:10", "arrD": "returnFlight", "arr": "19:25", "tz": -5, "airport": "Washington Dulles International Airport (IAD)"}];
+        const byV = {}; RET.forEach(r => byV[r.v] = r);
+        const langOf = el => el.closest('#indonesian-content') ? 'id' : 'en';
+        const fmt = (t, en) => { const [h, m] = t.split(':').map(Number); return en ? `${(h % 12) || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}` : t.replace(':', '.'); };
+        const day = (k, en) => window.formatTripDate ? window.formatTripDate(k, 'short', en ? 'en' : 'id') : '';
+        function current() {
+            let v = null; try { v = localStorage.getItem('retCity'); } catch (e) {}
+            if (v === null || !byV[v]) { const top = document.querySelector('#english-content .city-select'); v = top && top.value !== '' ? top.value : '0'; }
+            return byV[v] ? String(v) : '0';
+        }
+        window.retCityName = () => byV[current()].city;
+        window.retArrKey = () => byV[current()].arrD;
+        function render() {
+            const v = current(), r = byV[v];
+            document.querySelectorAll('.rt-city').forEach(sel => {
+                sel.value = v;
+                const en = langOf(sel) === 'en', wrap = sel.closest('.rt-row');
+                const box = wrap.querySelector('.rt-dyn');
+                const iata = (r.airport.match(/\(([A-Z]{3})\)\s*$/) || [, ''])[1];
+                box.dataset.dep = `${r.depD}|${r.dep}|3`; box.dataset.arr = `${r.arrD}|${r.arr}|${r.tz}`;
+                box.querySelector('.cd-label').textContent = `✈️ ${r.code} · IST → ${iata}`;
+                box.querySelector('.rt-note').textContent = r.v === 0 ? (en ? 'Seattle group' : 'Rombongan Seattle') : r.city;
+                const sameDay = r.depD === 'returnFlight';
+                box.querySelector('.rt-etd').innerHTML = `<strong>ETD</strong> ${fmt(r.dep, en)}${sameDay ? '' : ' (' + day(r.depD, en) + ')'} · ` + (en ? 'Istanbul Airport (one terminal; follow International Transfer signs)' : 'Bandara Istanbul (satu terminal; ikuti petunjuk International Transfer)');
+                box.querySelector('.rt-eta').innerHTML = `<strong>ETA</strong> ${fmt(r.arr, en)}${r.arrD === 'returnFlight' ? '' : ' (' + day(r.arrD, en) + ')'} · ${r.airport}` + (r.tz < 0 ? (en ? ' (international arrivals)' : ' (kedatangan internasional)') : '');
+                const a = box.querySelector('.rt-live');
+                a.href = 'https://www.flightaware.com/live/flight/THY' + r.code.replace(/\D/g, '');
+                a.textContent = (en ? 'Live status' : 'Status langsung') + ' ↗';
+                const tm = window.tripMoment;
+                const lay = tm ? (tm(r.depD, r.dep, 3) - tm('returnFlight', '12:25', 3)) / 60000 : NaN;
+                wrap.querySelector('.rt-lay').textContent = isNaN(lay) ? '' : '⏱ ' + (en ? 'Connection in Istanbul after TK 115: ' : 'Transit di Istanbul setelah TK 115: ') + Math.floor(lay / 60) + (en ? ' h ' : ' jam ') + (lay % 60) + (en ? ' min' : ' menit');
+            });
+            if (window.retTick) window.retTick();
+            if (window.retWeather) window.retWeather();
+        }
+        document.querySelectorAll('.rt-city').forEach(sel => sel.addEventListener('change', () => { try { localStorage.setItem('retCity', sel.value); } catch (e) {} render(); }));
+        document.querySelectorAll('.city-select').forEach(sel => sel.addEventListener('change', () => { if (sel.value !== '') { try { localStorage.setItem('retCity', sel.value); } catch (e) {} render(); } }));
+        render();
+    })();
+    </script>
 </body>
 </html>
